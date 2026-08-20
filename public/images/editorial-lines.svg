@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
+  <title id="title">Редакционные линии</title>
+  <desc id="description">Абстрактная газетная сетка с бордовым кругом</desc>
+  <rect width="1200" height="900" fill="#242321"/>
+  <circle cx="884" cy="242" r="164" fill="#8a1f2d"/>
+  <path d="M132 132h560M132 196h380M132 374h936M132 438h936M132 502h680M132 680h936M132 744h936" stroke="#f7f4ed" stroke-width="5"/>
+  <path d="M132 566h432M704 566h364" stroke="#c9c4ba" stroke-width="5"/>
+  <rect x="132" y="260" width="304" height="52" fill="#ded8cc"/>
+</svg>

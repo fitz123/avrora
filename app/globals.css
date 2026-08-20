@@ -1,0 +1,81 @@
+@import "@fontsource/ponomar/cyrillic-400.css";
+@import "@fontsource-variable/cormorant/wght.css";
+@import "@fontsource-variable/manrope/wght.css";
+
+:root {
+  --color-paper: #f7f4ed;
+  --color-surface: #fffefb;
+  --color-ink: #191816;
+  --color-ink-muted: #5e5a53;
+  --color-accent: #8a1f2d;
+  --color-rule: #c9c4ba;
+  --color-rule-strong: #292724;
+
+  --font-masthead: "Ponomar", "Times New Roman", serif;
+  --font-editorial: "Cormorant Variable", Georgia, serif;
+  --font-interface: "Manrope Variable", Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: clamp(1.125rem, 1rem + 0.35vw, 1.375rem);
+  --text-title: clamp(4rem, 2.75rem + 6vw, 8.5rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --rule-thin: 1px solid var(--color-rule);
+  --rule-strong: 2px solid var(--color-rule-strong);
+  --page-gutter: clamp(1rem, 3vw, 2.5rem);
+  --content-width: 78rem;
+  --reading-width: 42rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-interface);
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
