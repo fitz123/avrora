@@ -7,8 +7,11 @@ describe("HomePage", () => {
   it("renders the Russian-language editorial page shell", () => {
     render(<HomePage />);
 
+    expect(
+      screen.getByRole("link", { name: "Перейти к основному содержанию" }),
+    ).toHaveAttribute("href", "#main-content");
     expect(screen.getByRole("banner")).toBeInTheDocument();
-    expect(screen.getByRole("main")).toBeInTheDocument();
+    expect(screen.getByRole("main")).toHaveAttribute("id", "main-content");
     expect(
       screen.getByRole("heading", { level: 1, name: "Аврора" }),
     ).toBeInTheDocument();

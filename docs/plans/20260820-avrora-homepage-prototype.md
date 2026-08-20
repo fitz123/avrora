@@ -85,11 +85,11 @@ npm run test:e2e
 **Goal:** Довести прототип до состояния, которое можно безопасно показать Сане для визуального утверждения.
 **Serves:** Утверждённая этапность «сначала главная — затем утверждение всей штуки» и публичный GitHub-формат.
 
-- [ ] Run accessibility and semantic checks; fix contrast, heading order, image alt text, focus states and reduced-motion behavior within prototype scope.
-- [ ] Review desktop and mobile screenshots against the approved Aurora-content/Washington-Post-language brief and remove generic template/SaaS styling.
-- [ ] Update README with local commands, prototype scope, source attribution, open-source font choices and explicit deferred functionality.
-- [ ] Run the full validation command set and record exact passing evidence.
-- [ ] Confirm the final diff contains no secrets, personal email metadata, copied Washington Post assets or backend/CMS scope creep.
+- [x] Run accessibility and semantic checks; fix contrast, heading order, image alt text, focus states and reduced-motion behavior within prototype scope.
+- [x] Review desktop and mobile screenshots against the approved Aurora-content/Washington-Post-language brief and remove generic template/SaaS styling.
+- [x] Update README with local commands, prototype scope, source attribution, open-source font choices and explicit deferred functionality.
+- [x] Run the full validation command set and record exact passing evidence.
+- [x] Confirm the final diff contains no secrets, personal email metadata, copied Washington Post assets or backend/CMS scope creep.
 
 ## Post-completion
 

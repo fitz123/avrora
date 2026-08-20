@@ -1,3 +1,4 @@
+import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
 async function expectPageFitsViewport(page: Page) {
@@ -69,4 +70,64 @@ test("keeps the mobile masthead, sections and editorial order in view", async ({
   expect(supportingBox).not.toBeNull();
   expect(supportingBox!.y).toBeGreaterThan(leadBox!.y);
   await expectPageFitsViewport(page);
+});
+
+test("passes WCAG checks and supports keyboard and reduced-motion use", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const accessibilityScan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+
+  expect(accessibilityScan.violations).toEqual([]);
+
+  const headingLevels = await page
+    .locator("h1, h2, h3, h4, h5, h6")
+    .evaluateAll((headings) =>
+      headings.map((heading) => Number(heading.tagName.slice(1))),
+    );
+
+  expect(headingLevels[0]).toBe(1);
+  expect(headingLevels.filter((level) => level === 1)).toHaveLength(1);
+  headingLevels.slice(1).forEach((level, index) => {
+    expect(level - headingLevels[index]).toBeLessThanOrEqual(1);
+  });
+
+  const imagesWithoutAltText = await page
+    .locator("img")
+    .evaluateAll(
+      (images) =>
+        images.filter((image) => !image.getAttribute("alt")?.trim()).length,
+    );
+  expect(imagesWithoutAltText).toBe(0);
+
+  await page.keyboard.press("Tab");
+  const skipLink = page.getByRole("link", {
+    name: "Перейти к основному содержанию",
+  });
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeVisible();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+
+  const reducedMotionDurations = await page.locator("body").evaluate((body) => {
+    const styles = getComputedStyle(body);
+    const toMilliseconds = (duration: string) => {
+      const value = Number.parseFloat(duration);
+
+      return duration.endsWith("ms") ? value : value * 1_000;
+    };
+
+    return [
+      toMilliseconds(styles.animationDuration),
+      toMilliseconds(styles.transitionDuration),
+    ];
+  });
+
+  reducedMotionDurations.forEach((duration) => {
+    expect(duration).toBeLessThanOrEqual(0.01);
+  });
 });

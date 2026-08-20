@@ -35,9 +35,12 @@ export default function HomePage() {
 
   return (
     <>
+      <a className={styles.skipLink} href="#main-content">
+        Перейти к основному содержанию
+      </a>
       <SiteHeader />
 
-      <main className={styles.main}>
+      <main className={styles.main} id="main-content" tabIndex={-1}>
         <section
           className={`${styles.section} ${styles.leadSection}`}
           aria-labelledby="lead-heading"
