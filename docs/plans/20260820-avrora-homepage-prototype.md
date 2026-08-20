@@ -65,11 +65,11 @@ npm run test:e2e
 **Goal:** Реализовать узнаваемую газетную шапку «Авроры» и верхнюю иерархию главной.
 **Serves:** Указание написать «Аврора» готическим шрифтом по логике Washington Post и использовать его айдентику/типографику как основной референс.
 
-- [ ] Build a slim utility row, centered blackletter text masthead, Aurora tagline, section navigation and restrained action controls.
-- [ ] Make navigation and controls semantic, keyboard-accessible and responsive without cloning Washington Post trademarks or exact proprietary styling.
-- [ ] Add a compact mobile treatment that preserves the masthead and primary sections instead of collapsing into an empty generic header.
-- [ ] Add component tests for visible brand text, navigation landmarks, labels and mobile-safe structure.
-- [ ] Run lint and focused tests before the next task.
+- [x] Build a slim utility row, centered blackletter text masthead, Aurora tagline, section navigation and restrained action controls.
+- [x] Make navigation and controls semantic, keyboard-accessible and responsive without cloning Washington Post trademarks or exact proprietary styling.
+- [x] Add a compact mobile treatment that preserves the masthead and primary sections instead of collapsing into an empty generic header.
+- [x] Add component tests for visible brand text, navigation landmarks, labels and mobile-safe structure.
+- [x] Run lint and focused tests before the next task.
 
 ### Task 3: Compose the responsive Aurora homepage
 **Goal:** Собрать полноценную главную с реальной фактурой «Авроры» и газетной редакционной иерархией.
