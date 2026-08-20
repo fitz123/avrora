@@ -9,6 +9,15 @@ async function expectPageFitsViewport(page: Page) {
   expect(fitsViewport).toBe(true);
 }
 
+async function expectMastheadClearsTagline(page: Page) {
+  const titleBox = await page.locator("header h1 a").boundingBox();
+  const taglineBox = await page.locator("header h1 + p").boundingBox();
+
+  expect(titleBox).not.toBeNull();
+  expect(taglineBox).not.toBeNull();
+  expect(taglineBox!.y).toBeGreaterThanOrEqual(titleBox!.y + titleBox!.height);
+}
+
 test("renders the desktop editorial composition", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
@@ -26,6 +35,7 @@ test("renders the desktop editorial composition", async ({ page }) => {
   await expect(
     page.getByRole("heading", { level: 2, name: "Восемь целей развития" }),
   ).toBeVisible();
+  await expectMastheadClearsTagline(page);
 
   const leadBox = await page.locator('[data-story="lead"]').boundingBox();
   const supportingBox = await page
@@ -59,6 +69,7 @@ test("keeps the mobile masthead, sections and editorial order in view", async ({
   await expect(
     page.getByRole("heading", { level: 2, name: "Друзья и партнёры" }),
   ).toBeVisible();
+  await expectMastheadClearsTagline(page);
 
   const leadBox = await page.locator('[data-story="lead"]').boundingBox();
   const supportingBox = await page
@@ -113,8 +124,8 @@ test("passes WCAG checks and supports keyboard and reduced-motion use", async ({
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
 
-  const reducedMotionDurations = await page.locator("body").evaluate((body) => {
-    const styles = getComputedStyle(body);
+  const reducedMotionDurations = await skipLink.evaluate((link) => {
+    const styles = getComputedStyle(link);
     const toMilliseconds = (duration: string) => {
       const value = Number.parseFloat(duration);
 

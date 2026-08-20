@@ -15,6 +15,14 @@ npm run dev
 
 ## Проверки
 
+Перед первым запуском browser-тестов установите Chromium для Playwright:
+
+```bash
+npx playwright install chromium
+```
+
+В Linux/CI используйте `npx playwright install --with-deps chromium`, если в окружении также отсутствуют системные зависимости браузера.
+
 ```bash
 npm run lint
 npm run test -- --run

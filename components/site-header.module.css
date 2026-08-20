@@ -74,6 +74,7 @@
 
 .title {
   margin: 0;
+  padding-block-end: 0.25em;
   font-family: var(--font-masthead);
   font-size: var(--text-title);
   font-weight: 400;
