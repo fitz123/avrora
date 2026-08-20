@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import { SiteHeader } from "../components/site-header";
 import { homepageFixture } from "../data/homepage";
@@ -108,9 +109,9 @@ export default function HomePage() {
               id="broadcasts-heading"
               title="Последние эфиры"
             />
-            <a className={styles.allLink} href="/broadcasts">
+            <Link className={styles.allLink} href="/broadcasts">
               Все эфиры
-            </a>
+            </Link>
           </div>
 
           <ol className={styles.broadcastGrid}>

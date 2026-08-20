@@ -68,6 +68,8 @@ export type HomepageFixture = {
 };
 
 const sourcePage = "https://ontonet.org/avrora";
+const previewBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const localImage = (path: string) => `${previewBasePath}${path}`;
 
 export const homepageFixture = {
   site: {
@@ -89,7 +91,7 @@ export const homepageFixture = {
       "«Аврора» ищет подходы к естественному развитию, которое опирается на традиции и смотрит в будущее.",
     href: sourcePage,
     image: {
-      src: "/images/editorial-horizon.svg",
+      src: localImage("/images/editorial-horizon.svg"),
       alt: "Абстрактный горизонт с восходящим кругом",
       width: 1600,
       height: 900,
@@ -153,7 +155,7 @@ export const homepageFixture = {
       "Аврора ищет пути естественного развития на основе живых традиционных ценностей — ради жизни народа, страны и человечества.",
     sourceUrl: sourcePage,
     image: {
-      src: "/images/editorial-lines.svg",
+      src: localImage("/images/editorial-lines.svg"),
       alt: "Абстрактная композиция из редакционных линий",
       width: 1200,
       height: 900,

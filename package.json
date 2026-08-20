@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:preview": "GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/avrora next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "test": "vitest",
