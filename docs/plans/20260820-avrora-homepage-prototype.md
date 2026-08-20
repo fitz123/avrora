@@ -55,11 +55,11 @@ npm run test:e2e
 **Goal:** Создать минимальную проверяемую Next.js-основу и визуальные токены прототипа.
 **Serves:** Собственная разработка на GitHub и будущая расширяемость медиасайта без реализации backend раньше утверждения главной.
 
-- [ ] Scaffold a minimal Next.js TypeScript App Router project without a UI framework or backend dependencies.
-- [ ] Add local open-source font packages and define color, type, spacing, rule and max-width tokens matching the approved newspaper direction.
-- [ ] Create typed homepage fixtures from the retained Aurora facts and source links; do not copy Washington Post copy or assets.
-- [ ] Configure lint, unit/component testing and Playwright smoke testing with deterministic scripts.
-- [ ] Add focused tests for fixture integrity and the root page shell, then run the task-level checks.
+- [x] Scaffold a minimal Next.js TypeScript App Router project without a UI framework or backend dependencies.
+- [x] Add local open-source font packages and define color, type, spacing, rule and max-width tokens matching the approved newspaper direction.
+- [x] Create typed homepage fixtures from the retained Aurora facts and source links; do not copy Washington Post copy or assets.
+- [x] Configure lint, unit/component testing and Playwright smoke testing with deterministic scripts.
+- [x] Add focused tests for fixture integrity and the root page shell, then run the task-level checks.
 
 ### Task 2: Build the Aurora masthead and editorial navigation
 **Goal:** Реализовать узнаваемую газетную шапку «Авроры» и верхнюю иерархию главной.
