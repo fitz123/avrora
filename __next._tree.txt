@@ -1,0 +1,4 @@
+:HL["/avrora/_next/static/chunks/39yuorndg31vb.css","style"]
+:HC["/",""]
+:HL["/avrora/_next/static/chunks/23ne1ko1pg3q5.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"2Uo93mf17jSjMwTVh8vEp"}

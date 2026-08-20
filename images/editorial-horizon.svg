@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title description">
+  <title id="title">Редакционный горизонт</title>
+  <desc id="description">Геометрическая композиция с кругом над линией горизонта</desc>
+  <rect width="1600" height="900" fill="#ded8cc"/>
+  <rect y="570" width="1600" height="330" fill="#242321"/>
+  <circle cx="800" cy="550" r="250" fill="#8a1f2d"/>
+  <path d="M0 570h1600M0 632h1600M0 696h1600" stroke="#f7f4ed" stroke-width="3" opacity=".74"/>
+  <path d="M158 138h1284M158 202h570M872 202h570" stroke="#242321" stroke-width="4"/>
+  <path d="M158 762h520M922 762h520" stroke="#f7f4ed" stroke-width="4"/>
+</svg>
