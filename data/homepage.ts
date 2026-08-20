@@ -8,6 +8,21 @@ export type Broadcast = {
   readonly href: string;
 };
 
+export type HomepageImage = {
+  readonly src: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+  readonly provenance: string;
+};
+
+export type EditorialStory = {
+  readonly kicker: string;
+  readonly title: string;
+  readonly summary: string;
+  readonly href: string;
+};
+
 export type Achievement = {
   readonly value: string;
   readonly label: string;
@@ -21,6 +36,10 @@ export type HomepageFixture = {
     readonly sourceUrl: string;
   };
   readonly navigation: readonly HomepageLink[];
+  readonly leadStory: EditorialStory & {
+    readonly image: HomepageImage;
+  };
+  readonly supportingStories: readonly EditorialStory[];
   readonly broadcasts: readonly Broadcast[];
   readonly achievements: readonly Achievement[];
   readonly editorial: {
@@ -28,8 +47,14 @@ export type HomepageFixture = {
     readonly role: string;
     readonly statement: string;
     readonly sourceUrl: string;
+    readonly image: HomepageImage;
   };
   readonly developmentGoals: readonly string[];
+  readonly partners: readonly {
+    readonly name: string;
+    readonly description: string;
+    readonly href: string;
+  }[];
   readonly contact: {
     readonly email: string;
     readonly phone: string;
@@ -55,6 +80,39 @@ export const homepageFixture = {
     { label: "Лента", href: "/feed" },
     { label: "Эфиры", href: "/broadcasts" },
     { label: "Редакция", href: "/editorial" },
+  ],
+  leadStory: {
+    kicker: "Позиция редакции",
+    title:
+      "Живые традиционные ценности — ради жизни народа, страны и человечества",
+    summary:
+      "«Аврора» ищет подходы к естественному развитию, которое опирается на традиции и смотрит в будущее.",
+    href: sourcePage,
+    image: {
+      src: "/images/editorial-horizon.svg",
+      alt: "Абстрактный горизонт с восходящим кругом",
+      width: 1600,
+      height: 900,
+      provenance:
+        "Нейтральная иллюстрация прототипа, создана локально для макета",
+    },
+  },
+  supportingStories: [
+    {
+      kicker: "Развитие",
+      title:
+        "Восемь целей: от традиционных основ до ответственности за творение",
+      summary:
+        "Редакционная рамка объединяет безопасность, труд, достоинство, технологии и экономику.",
+      href: sourcePage,
+    },
+    {
+      kicker: "Достижения",
+      title: "5 000 проведённых эфиров и восемь лет служения обществу",
+      summary:
+        "Ключевые показатели проекта — в коротком срезе истории и аудитории «Авроры».",
+      href: sourcePage,
+    },
   ],
   broadcasts: [
     {
@@ -94,6 +152,14 @@ export const homepageFixture = {
     statement:
       "Аврора ищет пути естественного развития на основе живых традиционных ценностей — ради жизни народа, страны и человечества.",
     sourceUrl: sourcePage,
+    image: {
+      src: "/images/editorial-lines.svg",
+      alt: "Абстрактная композиция из редакционных линий",
+      width: 1200,
+      height: 900,
+      provenance:
+        "Нейтральная иллюстрация прототипа, создана локально для макета",
+    },
   },
   developmentGoals: [
     "Восстановление традиционных основ",
@@ -104,6 +170,13 @@ export const homepageFixture = {
     "Технологии на службе человека",
     "Сбалансированная экономика",
     "Ответственность за творение",
+  ],
+  partners: [
+    {
+      name: "Онтосеть",
+      description: "Платформа публикации материалов «Авроры»",
+      href: "https://ontonet.org",
+    },
   ],
   contact: {
     email: "info@aurora.network",

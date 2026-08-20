@@ -75,11 +75,11 @@ npm run test:e2e
 **Goal:** Собрать полноценную главную с реальной фактурой «Авроры» и газетной редакционной иерархией.
 **Serves:** Требование использовать текущую «Аврору» только как источник информации и сделать главную прототипом для утверждения всей визуальной системы.
 
-- [ ] Build a lead-news composition and supporting story grid from Aurora material, using headline scale, image hierarchy, whitespace and thin rules rather than rounded cards/shadows.
-- [ ] Add clearly separated modules for latest broadcasts, editorial statement, the eight development goals, achievements and partner/contact footer content.
-- [ ] Use only Aurora-owned/source imagery or neutral local placeholders with explicit provenance; optimize dimensions and avoid hotlink-dependent layout breakage.
-- [ ] Implement responsive desktop, tablet and mobile layouts with deliberate editorial re-ordering and no horizontal overflow.
-- [ ] Add component assertions and Playwright desktop/mobile smoke checks for key sections, masthead, viewport fit and primary navigation.
+- [x] Build a lead-news composition and supporting story grid from Aurora material, using headline scale, image hierarchy, whitespace and thin rules rather than rounded cards/shadows.
+- [x] Add clearly separated modules for latest broadcasts, editorial statement, the eight development goals, achievements and partner/contact footer content.
+- [x] Use only Aurora-owned/source imagery or neutral local placeholders with explicit provenance; optimize dimensions and avoid hotlink-dependent layout breakage.
+- [x] Implement responsive desktop, tablet and mobile layouts with deliberate editorial re-ordering and no horizontal overflow.
+- [x] Add component assertions and Playwright desktop/mobile smoke checks for key sections, masthead, viewport fit and primary navigation.
 
 ### Task 4: Perform the prototype acceptance pass
 **Goal:** Довести прототип до состояния, которое можно безопасно показать Сане для визуального утверждения.

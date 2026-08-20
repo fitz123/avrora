@@ -33,4 +33,28 @@ describe("homepageFixture", () => {
       expect(url.hostname).toBe("ontonet.org");
     }
   });
+
+  it("keeps editorial stories, local image provenance and partners explicit", () => {
+    expect(homepageFixture.leadStory.href).toBe(homepageFixture.site.sourceUrl);
+    expect(homepageFixture.supportingStories).toHaveLength(2);
+    expect(homepageFixture.partners).toEqual([
+      {
+        name: "Онтосеть",
+        description: "Платформа публикации материалов «Авроры»",
+        href: "https://ontonet.org",
+      },
+    ]);
+
+    const editorialImages = [
+      homepageFixture.leadStory.image,
+      homepageFixture.editorial.image,
+    ];
+
+    for (const image of editorialImages) {
+      expect(image.src).toMatch(/^\/images\/.+\.svg$/);
+      expect(image.width).toBeGreaterThan(0);
+      expect(image.height).toBeGreaterThan(0);
+      expect(image.provenance).toMatch(/Нейтральная иллюстрация прототипа/);
+    }
+  });
 });
